@@ -32,7 +32,12 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="card relative overflow-hidden lg:col-span-2">
-          <CourtArt className="absolute inset-0 h-full w-full opacity-40" />
+                  <img
+          src="/banner.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
+        />
+
           <div className="relative flex h-full min-h-[220px] flex-col justify-end bg-gradient-to-t from-navy-900/90 to-transparent p-5 sm:p-6">
             <span className="mb-2 w-fit rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">Matrix OLS · 5 variables</span>
             <h2 className="text-xl font-bold text-white sm:text-2xl">Predicting Stephen Curry&apos;s Next-Game Performance</h2>
