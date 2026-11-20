@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { background: #101827; color: #F3F4F6; max-width: 100%; overflow-x: hidden; }
+body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid #FF9F1C; outline-offset: 2px; }
+
+@layer components {
+  .card { @apply min-w-0 rounded-2xl border border-white/5 bg-navy-800 shadow-card; }
+  .card-pad { @apply p-4 sm:p-5; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-muted; }
+  .input { @apply h-11 w-full min-w-0 rounded-xl border border-white/10 bg-navy-900 px-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none; }
+  .btn { @apply inline-flex h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-navy-900 hover:bg-brand-bright; }
+  .btn-ghost { @apply btn border border-white/10 bg-transparent text-ink hover:bg-white/5; }
+  .btn-danger { @apply btn bg-bad text-white hover:bg-red-600; }
+  .num { @apply text-right tabular-nums; }
+  .th { @apply whitespace-nowrap px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-ink-muted; }
+  .td { @apply whitespace-nowrap px-3 py-3 text-sm; }
+}
