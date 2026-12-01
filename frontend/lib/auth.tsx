@@ -1,7 +1,7 @@
 "use client";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
-const SB_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "https://supabase.co").replace(/\/$/, "");
+const SB_URL = "https://qudbrawwnpcopgyhpang.supabase.co";
 const SB_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 const SESSION_KEY = "curry_admin_session";
 
