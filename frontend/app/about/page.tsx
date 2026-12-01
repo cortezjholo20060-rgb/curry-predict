@@ -3,7 +3,7 @@ import { CourtArt } from "@/components/CourtArt";
 
 const STACK = [["Next.js · React · TypeScript", "Frontend, hosted on Vercel"], ["Tailwind CSS · Recharts · Framer Motion", "Design system and charts"], ["FastAPI · NumPy · Pandas · scikit-learn", "Prediction engine, hosted on Render"], ["Supabase PostgreSQL", "Games, predictions, evaluations, coefficients (with Row Level Security)"]];
 const VARS = ["Points", "Rebounds", "Assists", "Minutes played", "Shooting percentage"];
-const LIMITS = ["Very few games means very few training rows for five coefficients, so estimates are unstable.", "Basketball scoring has large game-to-game randomness that five box-score numbers from one game cannot capture.", "The model has no intercept and ignores opponent strength, rest, injuries and role changes.", "Linear regression assumes a linear relationship; it can output impossible values (e.g. negative points).", "Test metrics on small samples are noisy and should not be read as proof of accuracy."];
+const LIMITS = ["Single-game box scores cannot capture defensive matchups, rest days, injuries, or lineup changes.", "Basketball scoring has large game-to-game randomness that five box-score numbers from one game cannot capture.", "The model has no intercept (θ₀) and forces predictions through the origin, which limits baseline scoring accuracy.", "Linear regression assumes a linear relationship; it can output impossible values (e.g. negative points).", "Chronological out-of-sample test metrics reflect true predictive difficulty across multi-season NBA variance."];
 
 export default function About() {
   return (
@@ -17,7 +17,7 @@ export default function About() {
         <Card title="Five input variables"><ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">{VARS.map((v, i) => (<li key={v} className="flex items-center gap-3 rounded-xl bg-navy-900 p-3 text-sm"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-brand/15 text-xs font-bold text-brand">{i + 1}</span>{v}</li>))}</ol></Card>
         <Card title="Methodology" className="lg:col-span-2">
           <ol className="space-y-3 text-sm leading-relaxed text-ink-muted">
-            <li><b className="text-white">1. Pair each game with the next.</b> Game 1&apos;s five stats predict Game 2&apos;s points, Game 2 predicts Game 3, and so on. N games give N−1 rows (14 rows for 15 games).</li>
+            <li><b className="text-white">1. Pair each game with the next.</b> Game 1&apos;s five stats predict Game 2&apos;s points, Game 2 predicts Game 3, and so on. N games give N−1 rows (207 rows for 208 games, split chronologically into 145 training and 62 testing samples).</li>
             <li><b className="text-white">2. Build X and Y.</b> X is an (N−1)×5 matrix of predictors; Y is the (N−1)×1 vector of next-game points.</li>
             <li><b className="text-white">3. Solve the normal equation.</b> <code className="rounded bg-navy-900 px-1.5 py-0.5 text-brand">θ = (XᵀX)⁻¹XᵀY</code> gives the five coefficients that minimise the sum of squared errors.</li>
             <li><b className="text-white">4. Predict.</b> <code className="rounded bg-navy-900 px-1.5 py-0.5 text-brand">ŷ = X_new θ</code> using the latest game&apos;s stats as X_new.</li>
